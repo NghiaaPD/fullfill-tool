@@ -1,0 +1,34 @@
+{
+    "manifest_version": 3,
+    "name": "Fullfill Tool",
+    "version": "1.0",
+    "description": "Auto-fill buyer information",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "contextMenus",
+        "tabs"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Fullfill Tool"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "functions/extractDataFormText.js",
+                "functions/fillToForm.js",
+                "content.js"
+            ]
+        }
+    ],
+    "host_permissions": [
+        "https://seller.merchize.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    }
+}
